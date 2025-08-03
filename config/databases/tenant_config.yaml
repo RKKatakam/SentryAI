@@ -1,0 +1,85 @@
+# Tenant Configuration Example
+---
+# Tenant 1: E-commerce Platform
+tenant1:
+  name: "E-Commerce Platform"
+  description: "Primary e-commerce application"
+  metadata:
+    region: "us-west1"
+    environment: "production"
+  databases:
+    # Primary MySQL database
+    - id: "mysql_primary"
+      type: "mysql"
+      host: "ecom-db-primary.prod.example.com"
+      port: 3306
+      username: "ecom_app"
+      password: "${DB_ECOM_MYSQL_PASSWORD}"
+      database: "ecom_prod"
+      
+    # Redis cache
+    - id: "redis_cache"
+      type: "redis"
+      host: "ecom-cache.prod.example.com"
+      port: 6379
+      password: "${REDIS_PASSWORD}"
+      db: 0
+    
+    # BigQuery dataset
+    - id: "bigquery_analytics"
+      type: "bigquery"
+      project_id: "ecom-analytics-prod"
+      dataset_id: "ecom_analytics"
+      service_account_info:
+        type: "service_account"
+        project_id: "ecom-analytics-prod"
+        private_key_id: "${BQ_KEY_ID}"
+        private_key: "${BQ_PRIVATE_KEY}"
+        client_email: "ecom-analytics@ecom-analytics-prod.iam.gserviceaccount.com"
+        client_id: "${BQ_CLIENT_ID}"
+
+# Tenant 2: Internal Tools
+tenant2:
+  name: "Internal Tools"
+  description: "Internal applications and dashboards"
+  metadata:
+    region: "us-central1"
+    environment: "staging"
+  databases:
+    # MySQL database for internal tools
+    - id: "mysql_internal"
+      type: "mysql"
+      host: "internal-db.staging.example.com"
+      port: 3306
+      username: "internal_app"
+      password: "${DB_INTERNAL_PASSWORD}"
+      database: "internal_tools"
+    
+    # Redis for caching
+    - id: "redis_internal"
+      type: "redis"
+      host: "internal-cache.staging.example.com"
+      port: 6379
+      password: "${REDIS_INTERNAL_PASSWORD}"
+      db: 1
+
+# Shared Services (No specific tenant)
+shared:
+  name: "Shared Services"
+  description: "Databases shared across all tenants"
+  metadata:
+    region: "global"
+    environment: "production"
+  databases:
+    # Central logging database
+    - id: "bigquery_logs"
+      type: "bigquery"
+      project_id: "shared-logs-prod"
+      dataset_id: "application_logs"
+      service_account_info:
+        type: "service_account"
+        project_id: "shared-logs-prod"
+        private_key_id: "${LOGS_KEY_ID}"
+        private_key: "${LOGS_PRIVATE_KEY}"
+        client_email: "logs-processor@shared-logs-prod.iam.gserviceaccount.com"
+        client_id: "${LOGS_CLIENT_ID}"

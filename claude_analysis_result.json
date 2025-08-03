@@ -1,0 +1,46 @@
+{
+  "root_cause": {
+    "summary": "High Latency in app_server",
+    "confidence": 0.75,
+    "components_affected": [
+      "app_server"
+    ]
+  },
+  "evidence": [
+    "Detected 3 related alerts",
+    "Most common issue type: high_latency",
+    "Affected component: app_server",
+    "Anomalous metrics detected: cpu_usage, memory_usage, latency, error_rate, db_query_time, command_latency, request_latency"
+  ],
+  "impact": {
+    "current": "Moderate impact on system performance",
+    "potential": "Could lead to service degradation if not addressed",
+    "risk_level": "medium"
+  },
+  "recommendations": {
+    "immediate": [
+      "Check system logs for detailed error messages",
+      "Verify resource utilization on affected components",
+      "Check for any recent deployments or changes"
+    ],
+    "short_term": [
+      "Implement additional monitoring for early detection",
+      "Review and optimize resource allocation"
+    ],
+    "long_term": [
+      "Consider architectural improvements to increase resilience",
+      "Implement auto-scaling for better resource management"
+    ]
+  },
+  "correlations": [
+    {
+      "type": "temporal",
+      "description": "Alerts from 2 components occurred within a short time window",
+      "components": [
+        "app_server",
+        "mysql"
+      ],
+      "time_window": "5 minutes"
+    }
+  ]
+}

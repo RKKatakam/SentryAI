@@ -1,0 +1,62 @@
+Metadata-Version: 2.4
+Name: llm_alert_detector
+Version: 0.1.0
+Summary: LLM-based alert detection and analysis system
+Home-page: https://github.com/yourusername/llm-alert-detector
+Author: Your Name
+Author-email: your.email@example.com
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: requests<3.0.0,>=2.31.0
+Requires-Dist: python-dotenv<2.0.0,>=1.0.0
+Requires-Dist: python-dateutil<3.0.0,>=2.8.2
+Requires-Dist: grafana-api<2.0.0,>=1.0.3
+Requires-Dist: prometheus-client<1.0.0,>=0.20.0
+Requires-Dist: datadog-api-client<3.0.0,>=2.0.0
+Requires-Dist: pandas<3.0.0,>=2.1.0
+Requires-Dist: numpy<2.0.0,>=1.24.0
+Requires-Dist: langchain<0.2.0,>=0.1.0
+Requires-Dist: openai<2.0.0,>=1.3.0
+Requires-Dist: pydantic<3.0.0,>=2.4.2
+Requires-Dist: pydantic-settings<3.0.0,>=2.0.0
+Requires-Dist: aiohttp<4.0.0,>=3.9.0
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# Enterprise Failure Detection System
+
+This system integrates with Grafana and enterprise systems to detect and analyze failures using LLMs.
+
+## Features
+- Grafana integration for metric and alert data
+- Enterprise system integration (TBD)
+- LLM-based failure analysis and classification
+- Real-time monitoring and alerting
+
+## Setup
+1. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+2. Configure environment variables:
+- Create a `.env` file with required API keys and configuration
+
+## Usage
+(TBD - will be updated as implementation progresses)
+
+## Architecture
+The system consists of three main components:
+1. Data Ingestion Layer
+2. LLM Analysis Layer
+3. Alerting and Reporting Layer
